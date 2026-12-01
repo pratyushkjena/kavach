@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f5132">
+<title>Kavach</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-level="safe">
+<main>
+
+  <!-- Start (a tap is needed before the browser allows audio) -->
+  <section class="screen active" id="s-start">
+    <div class="shield big">🛡️</div>
+    <h1>कवच · Kavach</h1>
+    <p class="sub">Call par fraud ki chetavani, aapki bhasha mein.<br>Scam-call warnings, spoken in your language.</p>
+    <button class="primary" id="start-btn">▶  शुरू करें · Start</button>
+    <p class="note" id="no-sr" hidden>Voice input needs Chrome or Edge. Typed input still works.</p>
+  </section>
+
+  <!-- Setup 1: language -->
+  <section class="screen" id="s-lang">
+    <div class="shield">🛡️</div>
+    <p class="say">नमस्ते, मैं कवच हूँ।<br>आप किस भाषा में बात करेंगे?</p>
+    <div class="grid">
+      <button data-lang="hi">हिंदी</button>
+      <button data-lang="ta">தமிழ்</button>
+      <button data-lang="bn">বাংলা</button>
+      <button data-lang="en">English</button>
+    </div>
+    <p class="note">🎙️ Tap, or say the language.</p>
+  </section>
+
+  <!-- Setup 2: trusted contact -->
+  <section class="screen" id="s-contact">
+    <div class="shield">👨‍👩‍👦</div>
+    <p class="say" id="contact-q"></p>
+    <p class="note">🎙️ e.g. “Beta Rahul, 98xxxxxxxx”</p>
+    <input id="c-name" placeholder="Name" autocomplete="off">
+    <input id="c-number" placeholder="Mobile number" inputmode="tel" autocomplete="off">
+    <div class="row">
+      <button class="primary" id="c-save">✓ OK</button>
+      <button class="ghost" id="c-skip">Skip</button>
+    </div>
+  </section>
+
+  <!-- Home -->
+  <section class="screen" id="s-home">
+    <div class="shield big">🛡️</div>
+    <p class="say" id="home-ready"></p>
+    <p class="note" id="home-contact"></p>
+    <button class="primary huge" id="listen-btn">🎧  Call suno</button>
+    <h2 id="demo-head">Demo</h2>
+    <div id="demo-list"></div>
+    <button class="link" id="change-lang">🌐 Language / भाषा</button>
+  </section>
+
+  <!-- During the call -->
+  <section class="screen" id="s-call">
+    <p class="note" id="call-title"></p>
+    <div class="status">
+      <div class="shield big" id="call-shield"><span class="i-safe">🛡️</span><span class="i-caution">⚠️</span><span class="i-danger">🚨</span></div>
+      <div class="level" id="level-label"></div>
+      <div class="reason" id="reason"></div>
+      <div class="meter"><div id="score-fill"></div></div>
+      <div class="note">risk <span id="score-num">0</span>/100 <span id="ear" hidden>· 👂 low clarity</span></div>
+    </div>
+    <button class="primary family" id="family-btn" hidden>📲 Tell family</button>
+    <div id="transcript" aria-live="polite"></div>
+    <form id="type-form"><input id="type-in" placeholder="Type what the caller says (fallback)" autocomplete="off"></form>
+    <button class="stop" id="stop-btn">📵  Call ended</button>
+  </section>
+
+  <!-- After the call -->
+  <section class="screen" id="s-after">
+    <div class="level" id="after-verdict"></div>
+    <p class="note" id="after-hint"></p>
+    <button class="mic" id="ask-btn" aria-label="Ask Kavach">🎙️</button>
+    <p class="asked" id="asked"></p>
+    <p class="say" id="answer"></p>
+    <p class="note" id="report-links" hidden>📞 <a href="tel:1930">1930</a> · 🌐 <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a></p>
+    <div class="grid three" id="fallback">
+      <button id="fb-real">Was it real?</button>
+      <button id="fb-report">Report</button>
+      <button id="fb-family">Tell family</button>
+    </div>
+    <button class="ghost" id="home-btn">🏠 Home</button>
+  </section>
+
+</main>
+<footer>No audio is stored. Call summaries are deleted after 24 hours. Helpline: 1930</footer>
+<script src="engine.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

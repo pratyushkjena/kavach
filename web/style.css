@@ -1,0 +1,84 @@
+:root {
+  --bg: #f4f7f5; --fg: #0b1f17; --muted: #4a5b53; --card: #ffffff;
+  --accent: #0f7a4a; --accent-fg: #ffffff; --line: #d5e0da;
+  --caution: #f2c200; --danger: #c8102e;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 24px/1.4 system-ui, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Bengali", sans-serif;
+  min-height: 100vh; transition: background .3s;
+}
+main { max-width: 480px; margin: 0 auto; padding: 16px; }
+footer { max-width: 480px; margin: 0 auto; padding: 12px 16px 24px; font-size: 14px; color: var(--muted); text-align: center; }
+
+.screen { display: none; flex-direction: column; align-items: stretch; gap: 16px; text-align: center; }
+.screen.active { display: flex; }
+
+h1 { font-size: 36px; margin: 0; }
+h2 { font-size: 20px; margin: 16px 0 0; color: var(--muted); text-align: left; }
+.sub, .note { color: var(--muted); font-size: 18px; margin: 0; }
+.say { font-size: 28px; font-weight: 600; margin: 0; }
+.asked { font-size: 18px; color: var(--muted); font-style: italic; margin: 0; min-height: 1em; }
+
+.shield { font-size: 56px; }
+.shield.big { font-size: 96px; line-height: 1.1; }
+
+button, input { font: inherit; }
+button {
+  border: 2px solid var(--line); background: var(--card); color: var(--fg);
+  border-radius: 18px; padding: 18px; min-height: 64px; cursor: pointer;
+}
+button:active { transform: scale(.98); }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 700; }
+button.huge { font-size: 30px; min-height: 110px; }
+button.ghost, button.link { background: transparent; }
+button.link { border: none; color: var(--muted); font-size: 18px; min-height: 0; }
+button.demo { text-align: left; font-size: 20px; }
+button.demo b { display: inline-block; width: 32px; color: var(--accent); }
+button.stop { background: #222; color: #fff; border-color: #222; font-weight: 700; }
+button.family { background: #fff; color: var(--danger); border-color: #fff; }
+button.mic { width: 140px; height: 140px; border-radius: 50%; font-size: 64px; margin: 8px auto; background: var(--accent); border-color: var(--accent); }
+button.mic.on { animation: pulse 1s infinite; }
+#demo-list { display: flex; flex-direction: column; gap: 10px; }
+
+input { width: 100%; padding: 16px; border-radius: 14px; border: 2px solid var(--line); background: var(--card); color: var(--fg); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid button { font-size: 28px; min-height: 96px; }
+.grid.three { grid-template-columns: 1fr 1fr 1fr; }
+.grid.three button { font-size: 16px; min-height: 64px; padding: 8px; }
+.row { display: flex; gap: 12px; }
+.row > * { flex: 1; }
+
+.status { background: var(--card); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.level { font-size: 40px; font-weight: 800; }
+.reason { font-size: 24px; font-weight: 600; min-height: 1.4em; }
+.meter { height: 14px; border-radius: 7px; background: var(--line); overflow: hidden; }
+#score-fill { height: 100%; width: 0; background: var(--accent); transition: width .4s, background .3s; }
+#call-shield span { display: none; }
+
+#transcript { text-align: left; display: flex; flex-direction: column; gap: 6px; min-height: 120px; }
+#transcript .line { margin: 0; font-size: 18px; background: var(--card); padding: 10px 12px; border-radius: 12px; color: var(--fg); }
+#transcript .interim { opacity: .55; }
+
+/* Level themes */
+body[data-level="safe"] #call-shield .i-safe,
+body[data-level="caution"] #call-shield .i-caution,
+body[data-level="danger"] #call-shield .i-danger { display: inline; }
+
+body[data-level="caution"] { background: #fff3b0; }
+body[data-level="caution"] #score-fill { background: #d9a400; }
+body[data-level="caution"] .level { color: #6b4e00; }
+
+body[data-level="danger"] { background: var(--danger); color: #fff; }
+body[data-level="danger"] .status { background: #a00c24; }
+body[data-level="danger"] #score-fill { background: #fff; }
+body[data-level="danger"] .note, body[data-level="danger"] .asked, body[data-level="danger"] footer { color: #ffd9de; }
+body[data-level="danger"] #s-call .status { animation: flash 1s 3; }
+body[data-level="danger"] .say { color: #fff; }
+body[data-level="danger"] a { color: #fff; }
+
+#fallback.pulse button { border-color: var(--caution); }
+@keyframes pulse { 50% { box-shadow: 0 0 0 16px rgba(15,122,74,.25); } }
+@keyframes flash { 50% { filter: brightness(1.4); } }
