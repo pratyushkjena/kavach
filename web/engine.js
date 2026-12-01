@@ -5,7 +5,11 @@
 const SIGNALS = [
   { id: "otp", points: 30, words: [
     "otp", "o t p", "o.t.p", "one time password", "ओटीपी", "ओ टी पी", "ஓடிபி", "ওটিপি",
-    "pin", "पिन", "பின்", "পিন", "cvv", "सीवीवी", "card number", "कार्ड नंबर", "कार्ड का नंबर",
+    // A bare "pin" is not enough ("pin code" is harmless); only a request for one counts.
+    "pin batao", "pin bataiye", "pin bata do", "pin bolo", "pin number", "upi pin", "atm pin",
+    "enter pin", "enter your pin", "your pin", "pin enter",
+    "पिन बताओ", "पिन बताइए", "पिन बता दीजिए", "पिन बोलिए", "पिन नंबर", "यूपीआई पिन", "एटीएम पिन", "पिन डाल",
+    "பின் நம்பர்", "pin sollunga", "পিন নম্বর", "পিন বলুন", "cvv", "सीवीवी", "card number", "कार्ड नंबर", "कार्ड का नंबर",
     "card ka number", "கார்டு நம்பர்", "কার্ড নম্বর", "password", "पासवर्ड"
   ]},
   { id: "money", points: 30, words: [

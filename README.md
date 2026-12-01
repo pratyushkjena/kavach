@@ -81,8 +81,4 @@ docker-compose.yml   nginx serving web/
 - Browser speech recognition takes one language at a time. `hi-IN` handles Hindi and Hinglish well, while Tamil-English and Bengali-English need the matching recogniser to be selected. A production build would use an Indic code-mixed speech-to-text model (e.g. IndicConformer or a fine-tuned Whisper) with per-sentence language detection.
 - Detection uses keywords and weights only. The next step is a small classifier trained on labelled Indic scam transcripts (from 1930 / cybercrime.gov.in reports), with this rule score kept as a fast fallback.
 
-## Built with Wispr Flow
-
-We dictated our Round 1 idea, prompt and impact write-ups, the build prompts and this README with Wispr Flow, mostly in Hinglish.
-
 MIT licence.
